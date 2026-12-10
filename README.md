@@ -1,124 +1,50 @@
- Hi there, I'm Emmanuel-Gracia LOUIS 👋
+# Hi, I'm Emmanuel-Gracia Louis 👋
 
-<Data Analyst & Analytics Project Manager>
+**Data Analyst & Analytics Project Manager**
 
-Strategic, results-driven, and bilingual English/French data professional specializing in bridging the gap between engineering pipelines and corporate growth. Expert at deploying 
+I specialize in bridging engineering pipelines and business decisions through SQL data modeling, Python automation, Power BI, and Agile project governance.
 
-SQL data modeling, Python automation, and Machine Learning alongside certified Agile Scrum project governance to reclaim lost revenue and automate legacy workflows.
+## Core Stack
 
-💻 Available for 100% Remote Contracts Worldwide (EST/Western Europe Time Zone Aligned)
+- **Business Intelligence:** Power BI, Advanced DAX, Power Query, Star Schema Modeling
+- **Data Engineering:** PostgreSQL, SQL window functions, CTEs
+- **Python:** Pandas, NumPy, Scikit-Learn
+- **Automation:** Web scraping, Excel automation, API integrations
+- **Project Governance:** Agile/Scrum, project charters, risk registers, scope management
 
+## Featured Work
 
+### E-Commerce Data Warehouse & Revenue Optimization
+- PostgreSQL star-schema data warehouse
+- SQL reporting layer for Power BI
+- Revenue, margin, customer, logistics, and fulfillment analysis
+- [Repository](https://github.com/godmanluis/e-commerce-data-warehouse)
 
-🛠️ Enterprise Technology Stack
+### Competitor Pricing Intelligence
+- Python-based competitor data collection
+- Pandas data preparation and Excel reporting
+- Automated monitoring workflow
+- [GitHub profile](https://github.com/godmanluis)
 
--Data Analytics & Vis:: Power BI (Advanced DAX, Star Schema Modeling), Advanced Excel (VBA, Power Pivot)
+### Predictive Customer Churn Engine
+- Python and Scikit-Learn classification workflow
+- Churn-risk modeling and retention analysis
+- Power BI-ready reporting concept
+- [GitHub profile](https://github.com/godmanluis)
 
+### Agentic AI / Text-to-SQL Analytics
+- Natural-language access to governed PostgreSQL data
+- Trusted metrics and executive sales insights
+- [Upwork service](https://www.upwork.com/services/product/development-it-agentic-ai-data-analyst-text-to-sql-semantic-layer-for-your-database-2125594380561549393)
 
-- Data Engineering & ML: SQL (PostgreSQL, Window Functions, CTEs), Python (Pandas, NumPy, Scikit-Learn)
-- 
+## Portfolio
 
-Automation Ecosystem: Web Scraping (BeautifulSoup, Requests API), Task Automation pipelines
+- [Interactive HTML portfolio](./index.html)
+- [Notion interactive portfolio](https://app.notion.com/p/Emmanuel-G-Louis-AI-Ready-Power-BI-SQL-Specialist-1595ade060fa8352971e81c41a025231?source=copy_link)
+- [LinkedIn](https://www.linkedin.com/in/emmanuel-gracia-louis-a62ba6120/)
+- [Fiverr](https://www.fiverr.com/users/emmanuelglouis/seller_dashboard)
+- [Upwork](https://www.upwork.com/services/product/development-it-agentic-ai-data-analyst-text-to-sql-semantic-layer-for-your-database-2125594380561549393)
 
-
-- Project Governance: Agile/Scrum Methodologies, Project Charters, Risk Registers, Scope Management
-
-
-
-💼 Featured Technical Implementations
-
- 📊 Project 1: Enterprise E-Commerce Data Warehouse & Executive
-
- Dashboard: https://github.com/godmanluis
-
-
-- Stack: SQL (PostgreSQL), Power BI, DAX, Power Query.
-
-
-- Impact: Engineered a centralized Star Schema database to solve data silos. Built an automated executive dashboard that exposed a **14.2% profit margin leak** in global logistics and cut manual reporting hours from 10 hours a week to 0.
-
-- 🔗  Live Power BI Report 
-
-https://github.com/godmanluis/e-commerce-data-warehouse
-
-
-
-
-
-🐍 Project 2: Automated Competitor Pricing Intelligence System
-
-https://github.com/godmanluis
-
-- Stack: Python (BeautifulSoup, Pandas), Project Chartering (Agile), Advanced Excel.
-- 
-
-Impact:Formulated a formal project charter to align data scrapers with product operations. Deployed an automated Python pipeline that scrapes rival pricing data daily, saving 
-
-5 hours of manual work per week and securing real-time market pricing parity.
-
-- 🔗 Source Code & Charter Repo:
-https://github.com/godmanluis
-
-
-
-🤖 Project 3: Predictive Customer Churn Engine & Retention Strategy
-:
-https://github.com/godmanluis
-
-
-- Stack: Python (Scikit-Learn, Pandas), Random Forest Classifier, Power BI (DAX).
-
-
-- Impact: Developed an ensemble machine learning model with an 84% predictive recall rate to flag subscription accounts at risk of leaving. 
-
-Transformed customer retention operations, saving an estimated 
-$15,000 in Monthly Recurring Revenue (MRR)
-
-
-- 🔗 [Live Retention Dashboard Link]([Insert Your Public Power BI Web Link Here])
-
-
- | Machine Learning Code Repo:
-
-https://github.com/godmanluis
-
-
-📜 Certifications & Vetting
-
-- Project Management Lifecycle Specialist – Udemy Academy 
-- Advanced Agile Frameworks & Scrum Delivery– Udemy Professional
-
-
- Certification
-
-- Operational Infrastructure:
-
- Fully redundant 100% remote
- solar-power workspace with satellite internet redundancy for zero-downtime execution.
-
-
-
-📬 Let's Connect!
-
-- LinkedIn: 
-
-https://www.linkedin.com/in/emmanuel-gracia-louis-a62ba6120?trk=contact-info
-
+## Contact
 
 - Email: louisemmanuelgracia@lafuseetech.net
-
-
-- Notion Interactive Portfolio:
- https://app.notion.com/p/Engineering-Portfolio-Emmanuel-G-LOUIS-c4da9e4903ca42c2b0ecbe02ee15dfa0?source=copy_link
-
-
-
-## Featured Projects
-
-[![E-Commerce Data Warehouse](https://github-readme-stats.vercel.app/api/pin/?username=godmanluis&repo=e-commerce-data-warehouse&theme=dark)](https://github.com/godmanluis/e-commerce-data-warehouse)
-
-### E-Commerce Data Warehouse & Revenue Optimization Dashboard
-- PostgreSQL star-schema data warehouse
-- SQL reporting layer for BI consumption
-- Power BI dashboard concept for revenue, margin, customer, and fulfillment analysis
-- Designed for portfolio presentation and analytics case studies
