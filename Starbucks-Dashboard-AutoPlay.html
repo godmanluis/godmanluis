@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starbucks Sales &amp; Customer Insights Dashboard - Auto-Play Presentation</title>
+<style>
+  :root {
+    --sb-dark: #1E3932;
+    --sb-green: #00704A;
+    --sb-light: #D4E9E2;
+    --sb-gold: #CBA258;
+    --bg: #F7F7F5;
+    --card: #FFFFFF;
+    --text: #1F2933;
+    --muted: #616E7C;
+    --border: #E4E7EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 20px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  /* Top Control Bar */
+  .top-bar {
+    background: var(--sb-dark);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(30, 57, 50, 0.15);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--sb-green); border: 2px solid var(--sb-light);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; color: white;
+  }
+  .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand p { font-size: 13px; color: var(--sb-light); margin-top: 2px; }
+
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 8px; padding: 10px 16px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-play { background: var(--sb-green); color: white; box-shadow: 0 2px 8px rgba(0, 112, 74, 0.4); }
+  .btn-play.paused { background: var(--sb-gold); color: #1E3932; }
+  .btn-secondary { background: rgba(255,255,255,0.12); color: white; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+  .status-pill {
+    background: rgba(212, 233, 226, 0.15);
+    border: 1px solid rgba(212, 233, 226, 0.35);
+    padding: 6px 12px; border-radius: 20px; font-size: 12px; color: var(--sb-light);
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    width: 100%; height: 4px; background: rgba(255,255,255,0.15);
+    border-radius: 4px; overflow: hidden; margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: var(--sb-gold);
+    transition: width 0.2s linear;
+  }
+
+  /* Filter & Tab Bar */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 20px; background: var(--card);
+    padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .filter-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .chip {
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+    background: #F9FAFB; color: var(--text); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .chip.active {
+    background: var(--sb-green); color: white; border-color: var(--sb-green);
+    box-shadow: 0 2px 6px rgba(0, 112, 74, 0.25); transform: translateY(-1px);
+  }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    padding: 8px 16px; border-radius: 8px; border: none; background: transparent;
+    font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .tab.active { background: var(--sb-light); color: var(--sb-dark); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--card); padding: 20px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .kpi-card.pulse { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,112,74,0.12); border-color: var(--sb-green); }
+  .kpi-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-value { font-size: 28px; font-weight: 800; color: var(--sb-dark); margin: 8px 0 6px; transition: all 0.4s ease; }
+  .kpi-trend { font-size: 12px; font-weight: 600; color: var(--sb-green); }
+
+  /* Charts Grid */
+  .charts-grid {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); padding: 22px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--sb-dark); }
+  .card-sub { font-size: 12px; color: var(--muted); }
+
+  /* Animated Bar Chart */
+  .bar-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 220px; padding-top: 24px; gap: 12px; border-bottom: 1px solid var(--border); }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .bar-val { font-size: 11px; font-weight: 700; color: var(--sb-dark); margin-bottom: 6px; transition: all 0.4s ease; }
+  .bar {
+    width: 100%; max-width: 48px; background: linear-gradient(180deg, var(--sb-green), var(--sb-dark));
+    border-radius: 8px 8px 0 0; transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    min-height: 8px;
+  }
+  .bar.highlight { background: linear-gradient(180deg, var(--sb-gold), #A88038); }
+  .bar-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+
+  /* Horizontal Progress Bars */
+  .horiz-list { display: flex; flex-direction: column; gap: 16px; }
+  .horiz-item-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .horiz-track { width: 100%; height: 10px; background: #EDF2F7; border-radius: 6px; overflow: hidden; }
+  .horiz-fill { height: 100%; background: var(--sb-green); border-radius: 6px; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* Bottom Row */
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .bottom-grid { grid-template-columns: 1fr; } }
+  .insight-banner {
+    background: var(--sb-light); border-left: 4px solid var(--sb-green);
+    padding: 14px 18px; border-radius: 8px; margin-top: 14px;
+    font-size: 13px; color: var(--sb-dark); line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header & Auto-Play Controls -->
+  <div class="top-bar">
+    <div class="brand">
+      <div class="logo-badge">S</div>
+      <div>
+        <h1>Starbucks Sales &amp; Customer Insights</h1>
+        <p id="sceneSubtitle">Executive Overview &bull; Automated Presentation Tour</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="status-pill" id="stepCounter">Scene 1 / 5 &bull; North America</span>
+      <button class="btn btn-play" id="togglePlayBtn" onclick="togglePlay()">&#10074;&#10074; Auto-Play ON</button>
+      <button class="btn btn-secondary" onclick="nextScene()">Next Scene &#9654;</button>
+      <button class="btn btn-secondary" onclick="cycleSpeed()" id="speedBtn">Speed: 3.5s</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+  </div>
+
+  <!-- Interactive Filters & View Tabs -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Region:</span>
+      <button class="chip active" data-region="North America" onclick="selectRegion('North America')">North America</button>
+      <button class="chip" data-region="Europe & UK" onclick="selectRegion('Europe & UK')">Europe &amp; UK</button>
+      <button class="chip" data-region="Asia-Pacific" onclick="selectRegion('Asia-Pacific')">Asia-Pacific</button>
+      <button class="chip" data-region="Latin America" onclick="selectRegion('Latin America')">Latin America</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="Overview" onclick="selectTab('Overview')">Sales &amp; Peak Hours</button>
+      <button class="tab" data-tab="Channels" onclick="selectTab('Channels')">Order Channels</button>
+      <button class="tab" data-tab="Loyalty" onclick="selectTab('Loyalty')">Rewards &amp; Retention</button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card" id="kpiCard1">
+      <div class="kpi-title">Total Quarterly Revenue</div>
+      <div class="kpi-value" id="kpiRev">$4.82B</div>
+      <div class="kpi-trend" id="kpiRevTrend">+8.4% vs prior year</div>
+    </div>
+    <div class="kpi-card" id="kpiCard2">
+      <div class="kpi-title">Total Transactions</div>
+      <div class="kpi-value" id="kpiOrders">612M</div>
+      <div class="kpi-trend" id="kpiOrdersTrend">+5.1% comparable store traffic</div>
+    </div>
+    <div class="kpi-card" id="kpiCard3">
+      <div class="kpi-title">Average Order Value</div>
+      <div class="kpi-value" id="kpiAov">$7.88</div>
+      <div class="kpi-trend" id="kpiAovTrend">+3.2% food attach rate</div>
+    </div>
+    <div class="kpi-card" id="kpiCard4">
+      <div class="kpi-title">90-Day Active Rewards</div>
+      <div class="kpi-value" id="kpiRewards">34.3M</div>
+      <div class="kpi-trend" id="kpiRewardsTrend">57% of tender via Mobile App</div>
+    </div>
+  </div>
+
+  <!-- Main Charts -->
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="mainChartTitle">Hourly Order Volume Distribution</div>
+          <div class="card-sub" id="mainChartSub">Morning rush (6 AM - 10 AM) captures peak daily demand</div>
+        </div>
+        <span class="status-pill" style="color:#1E3932; background:#D4E9E2; border:none;" id="peakBadge">Peak: 8 AM - 9 AM</span>
+      </div>
+      <div class="bar-chart" id="hourlyChart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="sideChartTitle">Product Category Mix</div>
+          <div class="card-sub" id="sideChartSub">Share of total regional revenue</div>
+        </div>
+      </div>
+      <div class="horiz-list" id="categoryList"></div>
+      <div class="insight-banner" id="insightText">
+        <strong>Key Takeaway:</strong> Cold espresso beverages and customization add-ons account for over 60% of morning mobile orders.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Breakdown -->
+  <div class="bottom-grid">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Order Channel &amp; Payment Split</div>
+          <div class="card-sub">Mobile Order &amp; Pay vs. Drive-Thru &amp; In-Store Cafe</div>
+        </div>
+      </div>
+      <div class="horiz-list" id="channelList"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Weekday vs. Weekend Demand &amp; Loyalty</div>
+          <div class="card-sub">Customer frequency and retention metrics</div>
+        </div>
+      </div>
+      <div class="horiz-list" id="loyaltyList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const dataset = {
+    "North America": {
+      rev: "$4.82B", revTrend: "+8.4% vs prior year",
+      orders: "612M", ordersTrend: "+5.1% store traffic",
+      aov: "$7.88", aovTrend: "+3.2% food attach rate",
+      rewards: "34.3M", rewardsTrend: "57% tender via App",
+      peak: "Peak: 8 AM - 9 AM",
+      hourly: [
+        { lbl: "6 AM", val: 42 }, { lbl: "7 AM", val: 78 }, { lbl: "8 AM", val: 98, peak: true },
+        { lbl: "9 AM", val: 85 }, { lbl: "11 AM", val: 54 }, { lbl: "2 PM", val: 62 },
+        { lbl: "5 PM", val: 46 }, { lbl: "8 PM", val: 24 }
+      ],
+      categories: [
+        { name: "Espresso & Cold Coffee", pct: 48 },
+        { name: "Refresher & Iced Tea", pct: 24 },
+        { name: "Breakfast & Bakery", pct: 19 },
+        { name: "At-Home & Merchandise", pct: 9 }
+      ],
+      channels: [
+        { name: "Drive-Thru", pct: 47 },
+        { name: "Mobile Order & Pay", pct: 31 },
+        { name: "In-Store Cafe Counter", pct: 16 },
+        { name: "Delivery Partners", pct: 6 }
+      ],
+      loyalty: [
+        { name: "Weekday Commuter Share", pct: 74 },
+        { name: "Weekend Leisure Share", pct: 26 },
+        { name: "Rewards Member Repeat Rate", pct: 68 }
+      ],
+      insight: "Cold espresso beverages and Mobile Order & Pay drive 78% of weekday morning rush efficiency across North American stores."
+    },
+    "Europe & UK": {
+      rev: "$1.14B", revTrend: "+6.9% vs prior year",
+      orders: "158M", ordersTrend: "+4.4% store traffic",
+      aov: "$7.21", aovTrend: "+2.8% bakery pairing",
+      rewards: "8.9M", rewardsTrend: "49% tender via App",
+      peak: "Peak: 9 AM - 10 AM",
+      hourly: [
+        { lbl: "6 AM", val: 25 }, { lbl: "7 AM", val: 58 }, { lbl: "8 AM", val: 84 },
+        { lbl: "9 AM", val: 94, peak: true }, { lbl: "11 AM", val: 68 }, { lbl: "2 PM", val: 71 },
+        { lbl: "5 PM", val: 52 }, { lbl: "8 PM", val: 29 }
+      ],
+      categories: [
+        { name: "Hot Espresso & Flat White", pct: 52 },
+        { name: "Artisan Bakery & Toasties", pct: 25 },
+        { name: "Iced Tea & Frappuccino", pct: 15 },
+        { name: "Whole Bean & Retail", pct: 8 }
+      ],
+      channels: [
+        { name: "In-Store Cafe Counter", pct: 46 },
+        { name: "Mobile Order & Pay", pct: 27 },
+        { name: "Drive-Thru", pct: 18 },
+        { name: "Delivery Partners", pct: 9 }
+      ],
+      loyalty: [
+        { name: "Weekday Commuter Share", pct: 70 },
+        { name: "Weekend Leisure Share", pct: 30 },
+        { name: "Rewards Member Repeat Rate", pct: 61 }
+      ],
+      insight: "High-street cafes in Europe & UK see stronger mid-morning and afternoon seating dwell times paired with bakery items."
+    },
+    "Asia-Pacific": {
+      rev: "$2.36B", revTrend: "+11.2% vs prior year",
+      orders: "340M", ordersTrend: "+8.7% new store expansion",
+      aov: "$6.94", aovTrend: "+4.1% seasonal drinks",
+      rewards: "22.1M", rewardsTrend: "64% tender via App",
+      peak: "Peak: 1 PM - 3 PM",
+      hourly: [
+        { lbl: "6 AM", val: 18 }, { lbl: "7 AM", val: 45 }, { lbl: "8 AM", val: 76 },
+        { lbl: "9 AM", val: 72 }, { lbl: "11 AM", val: 66 }, { lbl: "2 PM", val: 95, peak: true },
+        { lbl: "5 PM", val: 74 }, { lbl: "8 PM", val: 49 }
+      ],
+      categories: [
+        { name: "Specialty Tea & Matcha", pct: 38 },
+        { name: "Espresso & Cold Brew", pct: 36 },
+        { name: "Pastries & Light Meals", pct: 16 },
+        { name: "Seasonal Drinkware", pct: 10 }
+      ],
+      channels: [
+        { name: "Mobile Order & Pay", pct: 44 },
+        { name: "In-Store Cafe Counter", pct: 33 },
+        { name: "Delivery Partners", pct: 16 },
+        { name: "Drive-Thru", pct: 7 }
+      ],
+      loyalty: [
+        { name: "Weekday Commuter Share", pct: 69 },
+        { name: "Weekend Leisure Share", pct: 31 },
+        { name: "Rewards Member Repeat Rate", pct: 73 }
+      ],
+      insight: "Asia-Pacific leads global digital adoption with 64% mobile tender and a pronounced afternoon social & delivery surge."
+    },
+    "Latin America": {
+      rev: "$0.64B", revTrend: "+9.5% vs prior year",
+      orders: "96M", ordersTrend: "+6.2% store traffic",
+      aov: "$6.67", aovTrend: "+3.5% blended beverages",
+      rewards: "5.4M", rewardsTrend: "45% tender via App",
+      peak: "Peak: 4 PM - 6 PM",
+      hourly: [
+        { lbl: "6 AM", val: 22 }, { lbl: "7 AM", val: 52 }, { lbl: "8 AM", val: 74 },
+        { lbl: "9 AM", val: 69 }, { lbl: "11 AM", val: 58 }, { lbl: "2 PM", val: 78 },
+        { lbl: "5 PM", val: 92, peak: true }, { lbl: "8 PM", val: 56 }
+      ],
+      categories: [
+        { name: "Frappuccino & Blended", pct: 41 },
+        { name: "Espresso & Cold Brew", pct: 34 },
+        { name: "Local Bakery & Savory", pct: 18 },
+        { name: "Regional Reserve Beans", pct: 7 }
+      ],
+      channels: [
+        { name: "In-Store Cafe Counter", pct: 51 },
+        { name: "Mobile Order & Pay", pct: 23 },
+        { name: "Drive-Thru", pct: 15 },
+        { name: "Delivery Partners", pct: 11 }
+      ],
+      loyalty: [
+        { name: "Weekday Commuter Share", pct: 66 },
+        { name: "Weekend Leisure Share", pct: 34 },
+        { name: "Rewards Member Repeat Rate", pct: 59 }
+      ],
+      insight: "Afternoon social gatherings fuel a 5 PM peak in Latin America, led by blended Frappuccino beverages and savory food pairings."
+    }
+  };
+
+  const scenes = [
+    { region: "North America", tab: "Overview", subtitle: "Scene 1: North America Morning Rush & Revenue" },
+    { region: "Europe & UK", tab: "Channels", subtitle: "Scene 2: Europe & UK Cafe vs. Mobile Channels" },
+    { region: "Asia-Pacific", tab: "Loyalty", subtitle: "Scene 3: Asia-Pacific Digital & Rewards Surge" },
+    { region: "Latin America", tab: "Overview", subtitle: "Scene 4: Latin America Afternoon Social Peak" },
+    { region: "North America", tab: "Loyalty", subtitle: "Scene 5: Global Executive Summary & Retention" }
+  ];
+
+  let currentSceneIdx = 0;
+  let isPlaying = true;
+  let durations = [3500, 5000, 2200];
+  let speedIdx = 0;
+  let elapsed = 0;
+  let lastTick = performance.now();
+
+  function renderDashboard(region, tab) {
+    const d = dataset[region];
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.region === region));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+
+    document.getElementById('kpiRev').textContent = d.rev;
+    document.getElementById('kpiRevTrend').textContent = d.revTrend;
+    document.getElementById('kpiOrders').textContent = d.orders;
+    document.getElementById('kpiOrdersTrend').textContent = d.ordersTrend;
+    document.getElementById('kpiAov').textContent = d.aov;
+    document.getElementById('kpiAovTrend').textContent = d.aovTrend;
+    document.getElementById('kpiRewards').textContent = d.rewards;
+    document.getElementById('kpiRewardsTrend').textContent = d.rewardsTrend;
+    document.getElementById('peakBadge').textContent = d.peak;
+    document.getElementById('insightText').innerHTML = `<strong>${region} Insight:</strong> ${d.insight}`;
+
+    document.querySelectorAll('.kpi-card').forEach((card, i) => {
+      card.classList.remove('pulse');
+      setTimeout(() => card.classList.add('pulse'), i * 80);
+      setTimeout(() => card.classList.remove('pulse'), 900 + i * 80);
+    });
+
+    const hourlyEl = document.getElementById('hourlyChart');
+    hourlyEl.innerHTML = d.hourly.map(h => `
+      <div class="bar-col">
+        <div class="bar-val">${h.val}%</div>
+        <div class="bar ${h.peak ? 'highlight' : ''}" style="height: ${h.val * 1.65}px;"></div>
+        <div class="bar-lbl">${h.lbl}</div>
+      </div>
+    `).join('');
+
+    renderBars('categoryList', d.categories, '#00704A');
+    renderBars('channelList', d.channels, '#1E3932');
+    renderBars('loyaltyList', d.loyalty, '#CBA258');
+
+    const titleMap = {
+      "Overview": ["Hourly Order Volume Distribution", "Morning rush vs. afternoon demand curve"],
+      "Channels": ["Hourly Demand Across Digital & Drive-Thru", "Order volume synchronized with mobile queue windows"],
+      "Loyalty": ["Rewards Member Engagement by Hour", "High-frequency member visits concentrated in peak windows"]
+    };
+    document.getElementById('mainChartTitle').textContent = titleMap[tab][0];
+    document.getElementById('mainChartSub').textContent = titleMap[tab][1];
+  }
+
+  function renderBars(containerId, items, color) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(item => `
+      <div>
+        <div class="horiz-item-top">
+          <span>${item.name}</span>
+          <span>${item.pct}%</span>
+        </div>
+        <div class="horiz-track">
+          <div class="horiz-fill" style="width: ${item.pct}%; background: ${color};"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function applyScene(idx) {
+    currentSceneIdx = idx % scenes.length;
+    const s = scenes[currentSceneIdx];
+    document.getElementById('sceneSubtitle').textContent = s.subtitle;
+    document.getElementById('stepCounter').textContent = `Scene ${currentSceneIdx + 1} / ${scenes.length} • ${s.region}`;
+    renderDashboard(s.region, s.tab);
+    elapsed = 0;
+  }
+
+  function selectRegion(region) {
+    isPlaying = false;
+    updatePlayButton();
+    const activeTab = document.querySelector('.tab.active').dataset.tab;
+    document.getElementById('sceneSubtitle').textContent = `Manual Exploration • ${region}`;
+    renderDashboard(region, activeTab);
+  }
+
+  function selectTab(tab) {
+    isPlaying = false;
+    updatePlayButton();
+    const activeRegion = document.querySelector('.chip.active').dataset.region;
+    document.getElementById('sceneSubtitle').textContent = `Manual Exploration • ${activeRegion} (${tab})`;
+    renderDashboard(activeRegion, tab);
+  }
+
+  function nextScene() {
+    applyScene(currentSceneIdx + 1);
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    lastTick = performance.now();
+    updatePlayButton();
+  }
+
+  function updatePlayButton() {
+    const btn = document.getElementById('togglePlayBtn');
+    if (isPlaying) {
+      btn.innerHTML = "&#10074;&#10074; Auto-Play ON";
+      btn.classList.remove('paused');
+    } else {
+      btn.innerHTML = "&#9654; Auto-Play PAUSED";
+      btn.classList.add('paused');
+    }
+  }
+
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % durations.length;
+    document.getElementById('speedBtn').textContent = `Speed: ${(durations[speedIdx] / 1000).toFixed(1)}s`;
+  }
+
+  function loop(now) {
+    const dt = now - lastTick;
+    lastTick = now;
+    if (isPlaying) {
+      elapsed += dt;
+      const dur = durations[speedIdx];
+      const pct = Math.min(100, (elapsed / dur) * 100);
+      document.getElementById('progressBar').style.width = pct + "%";
+      if (elapsed >= dur) {
+        nextScene();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  applyScene(0);
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
